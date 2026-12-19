@@ -151,6 +151,11 @@ article.realce{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 
 .consulte{columns:2 260px;padding-left:18px;margin:0}
 .consulte li{margin:0 0 6px;break-inside:avoid}
 .tag.leve{background:transparent;color:var(--mute);border:1px solid var(--rule);margin-left:6px;font-weight:500}
+.alerta-form{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:0 0 10px}
+.alerta-form label{display:flex;flex-direction:column;font-size:13px;font-weight:600;color:var(--mute);gap:4px}
+.alerta-form input{font:inherit;font-size:15px;min-height:42px;padding:6px 12px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);min-width:240px}
+.alerta-form button{font:inherit;font-weight:600;min-height:42px;padding:6px 18px;border:0;border-radius:4px;background:var(--lime);color:#0f0f0f;cursor:pointer}
+.escondido{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 </style>
 </head>
 <body>
@@ -218,6 +223,20 @@ article.realce{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 
       <div class="filtros meses" id="meses" role="group" aria-label="Filtrar pelo mês do prazo"></div>
       <p class="contagem" aria-live="polite"><span id="contagem"></span><button type="button" class="chip" id="tira-org" aria-pressed="true" title="Tirar o filtro de quem oferece" hidden></button><button type="button" id="limpar" hidden>Limpar filtros</button></p>
       <div class="grid" id="lista"></div>
+    </div>
+  </section>
+
+  <section class="band sec" id="alerta" hidden>
+    <div class="wrap">
+      <h2>Receba por e-mail</h2>
+      <p class="sub">Toda segunda-feira, os editais novos da semana e os que fecham nos próximos 14 dias. Um e-mail por semana, e você sai com um clique.</p>
+      <form id="alerta-form" class="alerta-form">
+        <label>Nome (opcional)<input name="nome" autocomplete="name" maxlength="80"></label>
+        <label>E-mail<input name="email" type="email" required autocomplete="email" maxlength="254"></label>
+        <input name="site" tabindex="-1" autocomplete="off" class="escondido" aria-hidden="true">
+        <button type="submit">Quero receber</button>
+      </form>
+      <p class="src" id="alerta-msg" aria-live="polite">Usamos o seu e-mail só para mandar este alerta. Você confirma a inscrição pelo link que chega na caixa de entrada.</p>
     </div>
   </section>
 
@@ -315,6 +334,8 @@ article.realce{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 
   const PLANILHA_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRkylSOWUdmWUl4X8Tpul-RsUGNlxOGMLgF8s_zrI7BiLOTp7cCnZYCOjUf5AjpOTy3JMIRyT8MGAVi/pub?gid=0&single=true&output=csv';
   // Aba fontes da mesma planilha publicada (gid da aba).
   const FONTES_CSV = PLANILHA_CSV.replace(/gid=\d+/, 'gid=698465904');
+  // Endereço do app do alerta por e-mail (Apps Script). Vazio = a seção de inscrição fica escondida.
+  const ALERTA_URL = '';
   const ESPERA_MS = 6000;
   const DIAS_NOVO = 7;
   const DIAS_SEM_PRAZO = 30; // item sem prazo sai da lista 30 dias depois de entrar
@@ -751,6 +772,23 @@ article.realce{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 
     }
     desenhar(reserva);
   })();
+
+  // Inscrição no alerta semanal. O app responde sem CORS, então a página só mostra o aviso de conferir o e-mail.
+  if (/^https:\/\/script\.google\.com\//.test(ALERTA_URL)) {
+    $('alerta').hidden = false;
+    $('alerta-form').addEventListener('submit', async ev => {
+      ev.preventDefault();
+      const f = ev.target, b = f.querySelector('button');
+      b.disabled = true;
+      try {
+        await fetch(ALERTA_URL, {method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f))});
+        $('alerta-msg').textContent = 'Pronto. Confira a sua caixa de entrada (e o spam) e clique em Confirmar inscrição.';
+        f.reset();
+      } catch (e) {
+        $('alerta-msg').textContent = 'Não foi possível enviar agora. Tente de novo em alguns minutos.';
+      } finally { b.disabled = false; }
+    });
+  }
 
   // Seção Fontes oficiais, lida da aba fontes. Se a aba não responder, a seção fica escondida.
   (async () => {
