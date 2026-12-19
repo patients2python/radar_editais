@@ -4,7 +4,9 @@ Página pública da Patients2Python com editais, chamadas, consultorias e bancos
 
 A página (`index.html`) lê os editais de uma planilha Google publicada na web, mostra só os que ainda estão abertos, do prazo mais próximo para o mais distante, e usa a lista gravada na própria página como reserva se a planilha não responder.
 
-Colunas da planilha (aba `editais`): titulo, quem_oferece, tipo, resumo, quem_pode, prazo (AAAA-MM-DD), link, data_entrada (AAAA-MM-DD).
+Colunas da planilha (aba `editais`): titulo, quem_oferece, tipo, resumo, quem_pode, prazo (AAAA-MM-DD), link, data_entrada (AAAA-MM-DD), nivel (um ou mais, separados por `; `), regiao (Brasil ou Exterior), modalidade (Presencial, Híbrido, Remoto ou Não se aplica), tema, fonte. As colunas nivel, regiao e modalidade viram os filtros "Para quem é", "Onde" e "Formato", que só aparecem quando há dados.
+
+A aba `fontes` (fonte, grupo, url_editais, como_ler, ultima_leitura, abertos, analisados, situacao, nota) alimenta a seção "Fontes oficiais" e a lista "Consulte direto no site". Agregadores e a linha da busca aberta não aparecem na página. Se a aba não responder, a seção fica escondida.
 
 ## Página de vagas
 
