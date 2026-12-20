@@ -10,7 +10,7 @@ A aba `fontes` (fonte, grupo, url_editais, como_ler, ultima_leitura, abertos, an
 
 ## Página de vagas
 
-`vagas.html` (https://patients2python.github.io/editais/vagas.html) lê a aba `vagas` da mesma planilha pública, com as colunas:
+`vagas.html` (https://patients2python.github.io/radar_editais/vagas.html; a página principal de vagas agora é https://patients2python.github.io/radar_vagas/) lê a aba `vagas` da mesma planilha pública, com as colunas:
 
 `cargo | organizacao | modalidade | local | vinculo | resumo | requisitos | prazo | link | data_entrada`
 
@@ -18,7 +18,7 @@ A aba `fontes` (fonte, grupo, url_editais, como_ler, ultima_leitura, abertos, an
 
 ## Página de artigos
 
-O Radar de artigos fica no repositório próprio `patients2python/artigos` (https://patients2python.github.io/artigos/). `artigos.html` aqui só redireciona para o endereço novo, para não quebrar links antigos.
+O Radar de artigos fica no repositório próprio `patients2python/radar_artigos` (https://patients2python.github.io/radar_artigos/). `artigos.html` aqui só redireciona para o endereço novo, para não quebrar links antigos.
 
 ## O que as páginas escondem
 
